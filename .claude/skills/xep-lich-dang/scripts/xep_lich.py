@@ -2,7 +2,8 @@
 """Xếp lịch video, tránh trùng bài khác. Chỉ đọc, in lịch ra màn hình dạng CSV.
 Dùng: python3 xep_lich.py lich-ban.csv video.txt --tu 2027-01-02 [--thu 3,5,7] [--gio 15:30,16:30,09:30,08:30]
 lich-ban.csv có cột: noi,ngay,gio,noi_dung. Cột ngay là ngày YYYY-MM-DD, hoặc thứ lặp lại như "T3,T5,T7" hay "hang-ngay",
-có thể thêm khoảng ngày: "T3,T5,T7@2027-01-05..2027-01-19". video.txt mỗi dòng một video, theo thứ tự đăng."""
+có thể thêm khoảng ngày: "T3,T5,T7@2027-01-05..2027-01-19". Thêm cột chu_de (số chủ đề) nếu biết.
+video.txt mỗi dòng một video, theo thứ tự đăng, có thể ghi số chủ đề ở đầu: "14|Bú theo giờ"."""
 import argparse, csv, sys
 from datetime import date, timedelta
 
@@ -57,7 +58,12 @@ if __name__ == "__main__":
         if not kt:
             print("ngay,thu,gio,video")
             for x, v in zip(ngay, video):
-                print(f"{x},{'CN' if thu(x) == 8 else 'T%d' % thu(x)},{g},{v}")
+                cd, co, ten = v.partition("|")
+                print(f"{x},{'CN' if thu(x) == 8 else 'T%d' % thu(x)},{g},{ten if co else v}")
+                for b in ban if co else []:
+                    gan = [k for k in range(-3, 4) if ban_ngay(b["ngay"], x + timedelta(k))]
+                    if (b.get("chu_de") or "").strip() == cd.strip() and gan:
+                        print(f"# trùng chủ đề {cd}: {b['noi_dung']} {b['gio']} ngày {x + timedelta(gan[0])}", file=sys.stderr)
             break
         print(f"# bỏ {g}: vướng {kt[0][1]['noi_dung']} {kt[0][1]['gio']} ngày {kt[0][0]}", file=sys.stderr)
     else:

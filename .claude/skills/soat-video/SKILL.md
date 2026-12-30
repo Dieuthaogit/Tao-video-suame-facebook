@@ -11,7 +11,7 @@ description: Soát video sữa mẹ đã dựng (khung, độ dài, dung lượn
 2. Mở từng tờ ảnh và xem bằng mắt. Script không đọc được chữ và không hiểu hình, nên phần này bắt buộc:
    - Chữ không tràn khung, không che mặt, đúng dấu, khớp lời chị đã duyệt.
    - Có số 1 đến 4 và tiêu đề ý trên thẻ nền kem.
-   - Mẹ và bé hiện lớn ngay từ giây đầu. Bàn tay, tư thế bú không sai.
+   - Giây đầu có hình lớn, dễ hiểu: mẹ, bé hoặc đúng đồ vật của câu mở. Bàn tay, tư thế bú không sai.
    - Chân video có câu "Từ hoang mang đến bình an làm mẹ" và tên chị.
    - Không có ảnh chị ở đầu video. Ảnh chị chỉ ở cảnh kết 3 giây.
    - Cảnh "khi nào đi khám" có dòng "không thay lời khám của bác sĩ".

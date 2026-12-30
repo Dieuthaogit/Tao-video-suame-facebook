@@ -1,0 +1,6 @@
+# Tệp của từng video và ảnh riêng, không đưa lên repo công khai
+.claude/skills/dung-video/scripts/canh.js
+.claude/skills/dung-video/scripts/*.jpg
+*.mp4
+*.wav
+__pycache__/

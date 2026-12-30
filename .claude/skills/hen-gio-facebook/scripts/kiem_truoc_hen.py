@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Kiểm trước khi hẹn giờ. Chỉ đọc, không đụng Facebook.
 Dùng: python3 kiem_truoc_hen.py lo-dang.csv [--bay-gio 2026-12-30T07:30]
-Cột: video,bai,ngay,gio,duyet_video,duyet_bai (ghi lời chị duyệt hoặc ngày duyệt; để trống là chưa duyệt). Giờ Việt Nam."""
-import argparse, csv, sys
+Cột: video,bai,ngay,gio,duyet_video,duyet_bai (ghi lời chị duyệt hoặc ngày duyệt; để trống là chưa duyệt). Giờ Việt Nam.
+Cột bai là tên tệp, hoặc "tep.md#3" để lấy bài thứ 3 trong tệp ngăn bằng dòng ===."""
+import argparse, csv, re, sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -22,10 +23,14 @@ if __name__ == "__main__":
             loi.append("giờ hẹn đã qua hoặc còn dưới 30 phút")
         if not 6 <= luc.hour < 18:
             loi.append("giờ hẹn vào buổi tối")
-        v, b = goc / r["video"], goc / r["bai"]
+        ten, _, thu_tu = r["bai"].partition("#")
+        v, b = goc / r["video"], goc / ten
         if not v.is_file(): loi.append(f"không thấy {r['video']}")
         elif v.stat().st_size > 10e6: loi.append("video trên 10 MB, làm bản nhẹ trước")
         chu = b.read_text(encoding="utf-8").strip() if b.is_file() else ""
+        if thu_tu:
+            ds = [x.strip() for x in re.split(r"(?m)^===\s*$", chu) if "#" in x and not x.lstrip().startswith("# ")]  # bỏ phần tiêu đề tệp
+            chu = ds[int(thu_tu) - 1] if 0 < int(thu_tu) <= len(ds) else ""
         if not chu: loi.append(f"không thấy hoặc trống {r['bai']}")
         if "#nuoiconbangsuame" in chu.lower(): loi.append("còn hashtag chị đã bỏ")
         if not (r.get("duyet_video") or "").strip(): loi.append("chị chưa duyệt video")
