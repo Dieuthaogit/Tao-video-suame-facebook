@@ -27,7 +27,7 @@ Với mỗi bước, đọc `.claude/skills/<tên>/SKILL.md` rồi làm theo, tr
 3. **viet-bai-dang-video**: kiểm bài đăng kèm đã có. Video nào thiếu bài thì viết nháp.
 4. **xep-lich-dang**: lập lịch bận từ nhật ký, kiểm các ngày giờ đã chốt có trùng giờ hoặc trùng chủ đề không, và đề xuất ngày cho video chưa có lịch.
 5. **hen-gio-facebook**: chỉ chạy script kiểm trước khi hẹn. Cột duyệt chỉ điền khi có bằng chứng chị đã duyệt, và ghi bằng chứng đó.
-6. **viet-loi-video**: chọn 1 chủ đề "Chưa làm" kế tiếp chưa có video, viết 1 lời nháp có nguồn đã mở. Chỉ 1 lời một lượt, để chị kịp đọc.
+6. **viet-loi-video**: chọn 1 chủ đề "Chưa làm" kế tiếp chưa có video, viết 1 lời nháp có nguồn đã mở. Tra cả "68 Ngộ nhận & Giác ngộ" lẫn thư mục "5. Sách sữa khác" theo `nguon.md` của skill. Bạn không tải được tệp, nên PDF chỉ đọc được 80 trang đầu: mục cần nằm sau trang 80 thì ghi vào báo cáo là chưa đọc. Chỉ 1 lời một lượt, để chị kịp đọc.
 7. **dung-video**: không dựng. Lời nào chị đã duyệt mà chưa có video thì đưa vào việc cần xử lý.
 
 Chạy script bằng đường dẫn từ gốc repo, ví dụ `python3 .claude/skills/soat-video/scripts/soat_video.py /tmp/tro-ly-video/anh video.mp4`, mỗi lần một lệnh.
