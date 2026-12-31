@@ -1,6 +1,6 @@
 # Sách và tài liệu nguồn trên Drive
 
-Tìm theo tên trong thư mục SÁCH SỮA của chị. Repo này công khai: không chép đường dẫn, ID Drive hay đoạn dài của sách vào đây.
+Tìm theo tên trong thư mục TÀI NGUYÊN SỮA MẸ của chị. Repo này công khai: không chép đường dẫn, ID Drive hay đoạn dài của sách vào đây.
 
 ## Thứ tự tin cậy
 

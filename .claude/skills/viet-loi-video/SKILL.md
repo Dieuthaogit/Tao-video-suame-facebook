@@ -9,7 +9,7 @@ description: Viết lời (kịch bản chữ chạy) cho video hoạt hình s�
 
 ## Các bước
 
-1. **Lấy chủ đề.** Đọc tab "Ngân hàng chủ đề" trong Google Sheet nội dung sữa mẹ của chị (tìm theo tên trong Drive, thư mục SÁCH SỮA, mục "6. Nội dung và giọng văn"). Chọn dòng "Chưa làm" chị nêu, hoặc dòng kế tiếp.
+1. **Lấy chủ đề.** Đọc tab "Ngân hàng chủ đề" trong Google Sheet nội dung sữa mẹ của chị (tìm theo tên trong Drive, thư mục TÀI NGUYÊN SỮA MẸ, mục "6. Nội dung và giọng văn"). Chọn dòng "Chưa làm" chị nêu, hoặc dòng kế tiếp.
 2. **Đọc bài cũ của chị về cùng chủ đề**, nếu có trong tài liệu "DANH SÁCH 17 MẪU BÀI VIẾT" trên Drive. Lấy tình huống và cách nói của chị, vì các mẹ theo dõi chị vì giọng đó.
 3. **Tra kiến thức.** Mở `nguon.md` để biết cuốn nào có chủ đề này và chỗ nào không được dùng. Đọc mục liên quan trong "68 Ngộ nhận & Giác ngộ" và trong thư mục "5. Sách sữa khác" trên Drive, rồi mở ít nhất một trang chính thống (WHO, UNICEF, Bộ Y tế, CDC, NHS, HSE). Sách cho ý, trang chính thống xác nhận số liệu và lời khuyên sức khỏe. Chỉ ghi nguồn đã mở và đọc. Hai nguồn lệch nhau thì dùng mức an toàn hơn và báo chị chỗ lệch.
 4. **Viết theo khuôn** dưới đây, lưu thành JSON.
